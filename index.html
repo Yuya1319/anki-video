@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #000; }
+    iframe { width: 100%; height: 100%; border: none; }
+  </style>
+</head>
+<body>
+  <iframe id="ytplayer" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const rawUrl = params.get('url');
+
+    if (rawUrl) {
+      const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
+      const match = rawUrl.match(regExp);
+
+      if (match && match[1]) {
+        const videoId = match[1];
+        const timeMatch = rawUrl.match(/[?&](?:t|start)=(\d+)/);
+        const startParam = timeMatch ? `&start=${timeMatch[1]}` : '';
+
+        document.getElementById('ytplayer').src = `https://youtube.com{videoId}?playsinline=1${startParam}`;
+      }
+    }
+  </script>
+</body>
+</html>
