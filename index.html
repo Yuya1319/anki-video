@@ -21,8 +21,9 @@
         const videoId = match[1];
         const timeMatch = rawUrl.match(/[?&](?:t|start)=(\d+)/);
         const startParam = timeMatch ? `&start=${timeMatch[1]}` : '';
+        const base = "https://youtube.com" + "embed/";
 
-        document.getElementById('ytplayer').src = `https://youtube.com{videoId}?playsinline=1${startParam}`;
+        document.getElementById('ytplayer').src = base + videoId + "?playsinline=1" + startParam;
       }
     }
   </script>
